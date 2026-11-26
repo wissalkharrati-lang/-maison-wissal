@@ -1,0 +1,369 @@
+{% doc %}
+  @prompt
+    Create an animated marquee scrolling text banner to display flush right below the homepage hero section. It smoothly loops moving quotes and trust statements across the screen in a continuous horizontal marquee animation, including statements with emojis: '💎 Last up to 4 weeks with solid glue', '✨ Gentle on your natural nails ❤️', '❤️ Handmade with love using gel 💎', '⏱️ Salon-quality nails in 10 min ✨', and '💎 Reusable & durable craftsmanship ❤️'. Style it as a slim black ribbon (#000000) with crisp white text, silver diamond separators, slim 14px padding, and smooth continuous 30-second looping.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-marquee-container-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: {{ block.settings.background_color }};
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    line-height: 1.2;
+    z-index: 1;
+  }
+
+  .ai-marquee-track-wrapper-{{ ai_gen_id }} {
+    display: flex;
+    width: max-content;
+    padding-top: {{ block.settings.padding_vertical }}px;
+    padding-bottom: {{ block.settings.padding_vertical }}px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .ai-marquee-track-{{ ai_gen_id }} {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    white-space: nowrap;
+    animation: ai-marquee-scroll-{{ ai_gen_id }} {{ block.settings.speed }}s linear infinite;
+    {% if block.settings.direction == 'right' %}
+      animation-direction: reverse;
+    {% endif %}
+    will-change: transform;
+  }
+
+  {% if block.settings.pause_on_hover %}
+    .ai-marquee-container-{{ ai_gen_id }}:hover .ai-marquee-track-{{ ai_gen_id }} {
+      animation-play-state: paused;
+    }
+  {% endif %}
+
+  .ai-marquee-item-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: {{ block.settings.item_spacing }}px;
+    padding: 0 calc({{ block.settings.item_spacing }}px / 2);
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.font_size }}px;
+    font-weight: {{ block.settings.font_weight }};
+    letter-spacing: {{ block.settings.letter_spacing }}px;
+    text-transform: {{ block.settings.text_transform }};
+  }
+
+  .ai-marquee-text-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ai-marquee-separator-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ block.settings.separator_color }};
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .ai-marquee-separator-{{ ai_gen_id }} svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+  }
+
+  @keyframes ai-marquee-scroll-{{ ai_gen_id }} {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-marquee-track-{{ ai_gen_id }} {
+      animation-duration: {{ block.settings.speed | times: 2 }}s;
+    }
+  }
+{% endstyle %}
+
+<div
+  class="ai-marquee-container-{{ ai_gen_id }}"
+  role="region"
+  aria-label="Trust highlights"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-marquee-track-wrapper-{{ ai_gen_id }}">
+    {% for track_index in (1..2) %}
+      <div class="ai-marquee-track-{{ ai_gen_id }}" {% if track_index == 2 %}aria-hidden="true"{% endif %}>
+        {% for repeat_index in (1..2) %}
+          {% if block.settings.text_1 != blank %}
+            <div class="ai-marquee-item-{{ ai_gen_id }}">
+              <span class="ai-marquee-text-{{ ai_gen_id }}">{{ block.settings.text_1 }}</span>
+              <span class="ai-marquee-separator-{{ ai_gen_id }}" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L22 12L12 22L2 12Z" />
+                </svg>
+              </span>
+            </div>
+          {% endif %}
+
+          {% if block.settings.text_2 != blank %}
+            <div class="ai-marquee-item-{{ ai_gen_id }}">
+              <span class="ai-marquee-text-{{ ai_gen_id }}">{{ block.settings.text_2 }}</span>
+              <span class="ai-marquee-separator-{{ ai_gen_id }}" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L22 12L12 22L2 12Z" />
+                </svg>
+              </span>
+            </div>
+          {% endif %}
+
+          {% if block.settings.text_3 != blank %}
+            <div class="ai-marquee-item-{{ ai_gen_id }}">
+              <span class="ai-marquee-text-{{ ai_gen_id }}">{{ block.settings.text_3 }}</span>
+              <span class="ai-marquee-separator-{{ ai_gen_id }}" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L22 12L12 22L2 12Z" />
+                </svg>
+              </span>
+            </div>
+          {% endif %}
+
+          {% if block.settings.text_4 != blank %}
+            <div class="ai-marquee-item-{{ ai_gen_id }}">
+              <span class="ai-marquee-text-{{ ai_gen_id }}">{{ block.settings.text_4 }}</span>
+              <span class="ai-marquee-separator-{{ ai_gen_id }}" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L22 12L12 22L2 12Z" />
+                </svg>
+              </span>
+            </div>
+          {% endif %}
+
+          {% if block.settings.text_5 != blank %}
+            <div class="ai-marquee-item-{{ ai_gen_id }}">
+              <span class="ai-marquee-text-{{ ai_gen_id }}">{{ block.settings.text_5 }}</span>
+              <span class="ai-marquee-separator-{{ ai_gen_id }}" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L22 12L12 22L2 12Z" />
+                </svg>
+              </span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee text banner",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Statement 1",
+      "default": "💎 Last up to 4 weeks with solid glue"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Statement 2",
+      "default": "✨ Gentle on your natural nails ❤️"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Statement 3",
+      "default": "❤️ Handmade with love using gel 💎"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Statement 4",
+      "default": "⏱️ Salon-quality nails in 10 min ✨"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Statement 5",
+      "default": "💎 Reusable & durable craftsmanship ❤️"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "label": "Vertical padding",
+      "min": 6,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "item_spacing",
+      "label": "Spacing between items",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Loop duration",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Scroll direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "unit": "px",
+      "default": 0.5
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "Normal"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator",
+      "default": "#c0c0c0"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee text banner"
+    }
+  ]
+}
+{% endschema %}

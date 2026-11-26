@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "image_banner": {
@@ -6,16 +15,16 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Browse our latest products",
+            "heading": "Wearable Art at Your Fingertips",
             "heading_size": "h0"
           }
         },
         "button": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Shop all",
+            "button_label_1": "Shop the Collection",
             "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
+            "button_style_secondary_1": false,
             "button_label_2": "",
             "button_link_2": "",
             "button_style_secondary_2": false
@@ -27,49 +36,211 @@
         "button"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
+        "image": "shopify://shop_images/hero-banner-cyber-grunge.png",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "ambient",
+        "desktop_content_position": "bottom-left",
+        "desktop_content_alignment": "left",
         "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
+        "color_scheme": "scheme-1",
         "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
         "show_text_below": false
+      }
+    },
+    "17956991437b0edd0d": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_e5324f7_rxNzVe": {
+          "type": "ai_gen_block_e5324f7",
+          "settings": {
+            "text_1": "💎 Last up to 4 weeks with solid glue",
+            "text_2": "✨ Gentle on your natural nails ❤️",
+            "text_3": "❤️ Handmade with love using gel 💎",
+            "text_4": "⏱️ Salon-quality nails in 10 min ✨",
+            "text_5": "💎 Reusable & durable craftsmanship ❤️",
+            "desktop_width_percent": 100,
+            "padding_vertical": 14,
+            "item_spacing": 32,
+            "speed": 30,
+            "direction": "left",
+            "pause_on_hover": true,
+            "font_size": 14,
+            "font_weight": "500",
+            "letter_spacing": 0.5,
+            "text_transform": "none",
+            "background_color": "#000000",
+            "text_color": "#ffffff",
+            "separator_color": "#c0c0c0"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_e5324f7_rxNzVe"
+      ],
+      "settings": {}
+    },
+    "multicolumn_PUhJNp": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_nc4Kjc": {
+          "type": "column",
+          "settings": {
+            "title": "15% OFF",
+            "text": "<p>Orders $99+</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_tAKYaW": {
+          "type": "column",
+          "settings": {
+            "title": "20% OFF",
+            "text": "<p>Orders $149+</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_LVwTbD": {
+          "type": "column",
+          "settings": {
+            "title": "25% OFF",
+            "text": "<p>Orders $199+</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_nc4Kjc",
+        "column_tAKYaW",
+        "column_LVwTbD"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Exclusive Tiered Offers",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "Button label",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "The Signature Collection",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
+        "show_rating": true,
+        "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "swipe_on_mobile": false,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "video_gallery_JWz3AT": {
+      "type": "video-gallery",
+      "blocks": {
+        "video_E3DT6j": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/619cd2bc744842bfae3f065940a2a4e8.MOV",
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_QCQFyC": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/e1ab1498bffe41ffb451f4e322872690.MOV",
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_Bw3J9U": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/aeecc5fcf9654463af3d3593190a10c9.MOV",
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_77xPBd": {
+          "type": "video",
+          "settings": {
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_3wT7RT": {
+          "type": "video",
+          "settings": {
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_ATQGHf": {
+          "type": "video",
+          "settings": {
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_3hKdBt": {
+          "type": "video",
+          "settings": {
+            "caption": "Made to make a statement"
+          }
+        },
+        "video_emNgfh": {
+          "type": "video",
+          "settings": {
+            "caption": "Made to make a statement"
+          }
+        }
+      },
+      "block_order": [
+        "video_E3DT6j",
+        "video_QCQFyC",
+        "video_Bw3J9U",
+        "video_77xPBd",
+        "video_3wT7RT",
+        "video_ATQGHf",
+        "video_3hKdBt",
+        "video_emNgfh"
+      ],
+      "name": "Video gallery",
+      "settings": {
+        "heading": "See the art. Wear the art.",
+        "subtitle": "A closer look at your next signature nails."
       }
     }
   },
   "order": [
     "image_banner",
-    "featured_collection"
+    "17956991437b0edd0d",
+    "multicolumn_PUhJNp",
+    "featured_collection",
+    "video_gallery_JWz3AT"
   ]
 }
