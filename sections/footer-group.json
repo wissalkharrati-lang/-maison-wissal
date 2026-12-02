@@ -14,10 +14,24 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "link_list_h3B7wF": {
+          "type": "link_list",
+          "settings": {
+            "heading": "CUSTOMER SERVICE",
+            "menu": "footer"
+          }
+        },
+        "link_list_h7tJfA": {
+          "type": "link_list",
+          "settings": {
+            "heading": "BRAND",
+            "menu": "footer"
+          }
+        },
         "link_list_aTULt7": {
           "type": "link_list",
           "settings": {
-            "heading": "Quick links",
+            "heading": "SHOP",
             "menu": "footer"
           }
         },
@@ -26,24 +40,18 @@
           "settings": {
             "show_social": true
           }
-        },
-        "image_39QfXq": {
-          "type": "image",
-          "settings": {
-            "image_width": 100,
-            "alignment": "center"
-          }
         }
       },
       "block_order": [
+        "link_list_h3B7wF",
+        "link_list_h7tJfA",
         "link_list_aTULt7",
-        "brand_information_xf7tNW",
-        "image_39QfXq"
+        "brand_information_xf7tNW"
       ],
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
-        "newsletter_heading": "JOIN THE CULT",
+        "newsletter_heading": "NEWSLETTER",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": true,
