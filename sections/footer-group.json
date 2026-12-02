@@ -14,44 +14,44 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "brand_information_xf7tNW": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": false
+          }
+        },
+        "text_N4YJbW": {
+          "type": "text",
+          "settings": {
+            "heading": "rewards",
+            "subtext": "<p>The Nail Cult<br/>Earn Points on Every Set<br/>VIP Early Drop Access<br/>E-Gift Cards & Perks<br/>Give $10, Get $10</p>"
+          }
+        },
         "link_list_h3B7wF": {
           "type": "link_list",
           "settings": {
-            "heading": "CUSTOMER SERVICE",
-            "menu": "footer"
+            "heading": "about",
+            "menu": "main-menu"
           }
         },
         "link_list_h7tJfA": {
           "type": "link_list",
           "settings": {
-            "heading": "BRAND",
-            "menu": "footer"
-          }
-        },
-        "link_list_aTULt7": {
-          "type": "link_list",
-          "settings": {
-            "heading": "SHOP",
-            "menu": "footer"
-          }
-        },
-        "brand_information_xf7tNW": {
-          "type": "brand_information",
-          "settings": {
-            "show_social": true
+            "heading": "customer care",
+            "menu": "customer-care"
           }
         }
       },
       "block_order": [
+        "brand_information_xf7tNW",
+        "text_N4YJbW",
         "link_list_h3B7wF",
-        "link_list_h7tJfA",
-        "link_list_aTULt7",
-        "brand_information_xf7tNW"
+        "link_list_h7tJfA"
       ],
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
-        "newsletter_heading": "NEWSLETTER",
+        "newsletter_heading": "Stay connected",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": true,
