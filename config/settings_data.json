@@ -205,6 +205,11 @@
         "type": "shopify://apps/wishlist-by-square/blocks/app-embed/88ec2beb-ce43-48ed-b791-0a6554082c2b",
         "disabled": false,
         "settings": {}
+      },
+      "17419424644902677045": {
+        "type": "shopify://apps/stickly-sticky-add-to-cart/blocks/app-embed/01a0e568-7da6-707f-8e3c-effe0cf5563a",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
