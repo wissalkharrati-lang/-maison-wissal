@@ -140,7 +140,7 @@
       "type": "featured-collection",
       "custom_css": [],
       "settings": {
-        "collection": "all",
+        "collection": "frontpage",
         "products_to_show": 8,
         "title": "The Signature Collection",
         "heading_size": "h2",
