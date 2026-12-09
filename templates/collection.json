@@ -19,6 +19,9 @@
     },
     "product-grid": {
       "type": "main-collection-product-grid",
+      "custom_css": [
+        "@media screen and (max-width:749px){.product-grid .grid__item{width: 50% !important; max-width: 50% !important; }}"
+      ],
       "settings": {
         "products_per_page": 16,
         "columns_desktop": 4,
