@@ -28,8 +28,6 @@
     {% endif %}
 
     {% render 'meta-tags' %}
-    {% render 'breadcrumb-schema' %}
-    {% render 'faq-schema' %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
@@ -341,26 +339,15 @@
     </script>
     <style>
       @media screen and (max-width: 989px) {
-        .product-grid:not(.grid--1-col-tablet-down),
-        ul.product-grid:not(.grid--1-col-tablet-down),
+        .product-grid,
+        ul.product-grid,
         .slider--tablet.grid--peek,
         .slider--mobile.grid--peek,
         .grid--2-col-tablet-down,
         [class*="featured-collection-grid"] {
           display: grid !important;
           grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 10px !important;
-          width: 100% !important;
-          margin: 0 !important;
-          padding: 0 !important;
-          list-style: none !important;
-        }
-
-        .grid--1-col-tablet-down,
-        .product-grid.grid--1-col-tablet-down {
-          display: grid !important;
-          grid-template-columns: 1fr !important;
-          row-gap: 28px !important;
+          gap: 12px !important;
           width: 100% !important;
           margin: 0 !important;
           padding: 0 !important;
