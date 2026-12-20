@@ -3635,91 +3635,612 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
-/* MAISON WISSAL - BRAND STYLING */
+
+/* WISSALOVE NAILS - DARK LUXURY STYLING */
 
 :root {
-  --mw-cream: #F8F4EF;
-  --mw-blush: #F8EDEF;
-  --mw-rose: #E8C8D0;
-  --mw-berry: #8C5365;
-  --mw-espresso: #33262C;
+  --wn-obsidian: #000000;
+  --wn-charcoal: #0B0B0E;
+  --wn-surface: #121216;
+  --wn-platinum: #F5F5F7;
+  --wn-chrome: #C7C7D1;
+  --wn-electric-rose: #E6007E;
 }
 
-/* Header background */
-.header-wrapper {
-  background-color: var(--mw-cream);
-}
-
+/* Header */
+.header-wrapper,
 .header {
-  background-color: var(--mw-cream);
+  background-color: var(--wn-obsidian) !important;
 }
 
-/* Header icons and text */
 .header__icon,
-.header__menu-item {
-  color: var(--mw-espresso);
-}/* MAISON WISSAL - PRODUCT CARDS */
+.header__menu-item,
+.header__heading-link {
+  color: var(--wn-platinum) !important;
+}
 
-/* Softer product image corners */
+.header__icon:hover,
+.header__menu-item:hover {
+  color: var(--wn-electric-rose) !important;
+}
+
+/* ==========================================================================
+   ERSA NAILS CHIC PRODUCT CARDS
+   ========================================================================== */
+
+.card-wrapper .card {
+  background-color: transparent !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
 .card__inner {
-  border-radius: 8px;
-  overflow: hidden;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  position: relative !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
 }
 
-/* Elegant product names */
-.card__heading a {
-  color: #33262C;
-  font-size: 15px;
-  letter-spacing: 0.3px;
-  text-decoration: none;
+.card-wrapper:hover .card__inner {
+  transform: translateY(-3px) !important;
+  box-shadow: none !important;
 }
 
-/* Product prices */
-.price {
-  color: #8C5365;
-  font-size: 14px;
+.card-wrapper .card__media {
+  background: transparent !important;
 }
 
-/* Subtle image hover effect */
 .card-wrapper .card__media img {
-  transition: transform 0.4s ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  object-fit: contain !important;
 }
 
 .card-wrapper:hover .card__media img {
-  transform: scale(1.04);
+  transform: scale(1.04) !important;
 }
 
-/* Product card background */
-.card-wrapper .card {
-  background-color: #F8F4EF;
-}/* MAISON WISSAL - LUXURY PRODUCT GRID */
-
-.product-grid {
-  column-gap: 24px !important;
-  row-gap: 40px !important;
+/* Ersa Nails Top-Left Badge (48% OFF, 50% OFF) */
+.card__badge {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  bottom: auto !important;
+  right: auto !important;
+  z-index: 10 !important;
+  display: block !important;
 }
 
-.product-grid .card__media {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
+.card__badge .badge,
+.card__badge .badge--sale {
+  background-color: #a83d59 !important;
+  color: #ffffff !important;
+  border-radius: 3px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  text-transform: uppercase !important;
+  padding: 3px 7px !important;
+  border: none !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card__badge .badge--sold-out,
+.badge--sold-out,
+.price__badge-sold-out,
+[class*="badge--sold-out"] {
+  display: none !important;
+}
+
+/* Ersa Nails Top-Right Wishlist Heart - Clean Pink Heart, No Background */
+.card__wishlist,
+.card-wrapper .sq-wishlist-icon,
+.card-wrapper [class*="wishlist-btn"],
+.card-wrapper [class*="square-wishlist"],
+.card-wrapper [class*="wishlist-icon"],
+.card-wrapper button[class*="wishlist"] {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 10 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  color: #ff4d88 !important;
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+.card__wishlist:hover,
+.card-wrapper .sq-wishlist-icon:hover,
+.card-wrapper button[class*="wishlist"]:hover {
+  transform: scale(1.15) !important;
+  opacity: 0.85 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.card__wishlist-icon svg,
+.card-wrapper .sq-wishlist-icon svg,
+.card-wrapper [class*="wishlist"] svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  fill: none !important;
+  stroke: #ff4d88 !important;
+}
+
+/* Ersa Nails Floating Bottom-Right Quick Cart Button */
+.card__quick-cart {
+  position: absolute !important;
+  bottom: 10px !important;
+  right: 10px !important;
+  z-index: 50 !important;
+  width: 34px !important;
+  height: 34px !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.card__quick-cart:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  background-color: #f7f7f8 !important;
+}
+
+.card__quick-cart svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  stroke: #121212 !important;
+  fill: none !important;
+}
+
+/* Card Content Typography & Spacing */
+.card__content {
+  padding: 12px 4px 0 4px !important;
+  text-align: center !important;
+}
+
+.card__information {
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Ensure inner fallback text does not overlap product image */
+.card--media .card__inner .card__content,
+.card--media .card__inner .card__information {
+  display: none !important;
+}
+
+.card-information {
+  text-align: center !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Ersa Nails Star Rating (★★★★★ 17 reviews) */
+.card__ersa-rating {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin-bottom: 5px !important;
+  font-size: 11px !important;
+  color: #f5f5f7 !important;
+  line-height: 1 !important;
+}
+
+.card__ersa-stars {
+  color: #e5a842 !important;
+  letter-spacing: 2px !important;
+  font-size: 12px !important;
+}
+
+.card__ersa-count {
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-weight: 400 !important;
+}
+
+/* Ersa Nails Product Title */
+.card__heading,
+.card__heading a {
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.2px !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  margin: 0 0 5px 0 !important;
+  transition: color 0.2s ease !important;
+}
+
+.card__heading a:hover {
+  color: #e6007e !important;
+}
+
+/* Ersa Nails Price ($22.99 USD $44.99 USD) */
+.price,
+.price .price-item,
+.price .price__regular,
+.price .price__sale {
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2px !important;
+  text-align: center !important;
+  justify-content: center !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+.price .price-item--regular {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+.price .price__sale .price-item--last {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+.price s.price-item--regular,
+.price .price__sale .price-item--regular {
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-decoration: line-through !important;
+}
+
+/* Hide bulky quick add buttons */
+.card-wrapper .card__content > .quick-add,
+.card__luxury-quick-add {
+  display: none !important;
+}
+
+/* Responsive Product Grid */
+.product-grid:not(.grid--1-col-tablet-down) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 10px !important;
+  row-gap: 20px !important;
+  width: 100% !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.product-grid.grid--1-col-tablet-down {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  row-gap: 28px !important;
+  width: 100% !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.product-grid > .grid__item {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media screen and (min-width: 990px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    column-gap: 20px !important;
+    row-gap: 36px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .product-grid,
+  .product-grid.grid--2-col-tablet-down {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 10px !important;
+    row-gap: 20px !important;
+  }
+
+  .product-grid > .grid__item {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+
+/* UNIFORM EQUAL-SIZE PRODUCT CARDS */
+.product-grid .grid__item {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.product-grid .card-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.product-grid .card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  justify-content: space-between !important;
+}
+
+.product-grid .card__inner {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.product-grid .card__media,
+.product-grid .card__media .media {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .product-grid .card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
 }
 
 .product-grid .card__content {
-  padding-top: 14px;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1 !important;
+  justify-content: space-between !important;
+  padding: 12px 0 0 !important;
+}
+
+.product-grid .card-information {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1 !important;
+  justify-content: space-between !important;
 }
 
 .product-grid .card__heading {
-  font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: 0.2px;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  min-height: 2.8em !important;
+  max-height: 2.8em !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  margin: 0 0 8px 0 !important;
 }
 
 .product-grid .price {
-  margin-top: 6px;
+  margin-top: auto !important;
+  padding-top: 4px !important;
 }
+
+/* REMOVE CREAMY BACKGROUND & OUTLINE ON CHOOSE OPTIONS AND CARDS */
+.card,
+.card-wrapper,
+.card__inner,
+.card__content,
+.card-information,
+.quick-add {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.quick-add__submit,
+.quick-add__submit.button--secondary,
+.quick-add__submit.button {
+  background-color: #000000 !important;
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 4px !important;
+  transition: all 0.3s ease !important;
+}
+
+.quick-add__submit:before,
+.quick-add__submit:after,
+.quick-add__submit.button--secondary:after,
+.quick-add__submit.button--secondary:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.quick-add__submit:hover {
+  background-color: #e6007e !important;
+  background: #e6007e !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(230, 0, 126, 0.4) !important;
+}
+
+/* TOTAL ZERO-COLOR TRANSPARENCY FOR ALL PRODUCT CARDS */
+.card,
+.card--card,
+.card--standard,
+.card-wrapper,
+.card__inner,
+.card__media,
+.card__content,
+.card-information,
+.card__inner.gradient,
+.card.gradient,
+.card--card.gradient,
+.card--standard.gradient,
+.product-card-wrapper {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* HIDE CHOOSE OPTIONS / ADD TO CART BUTTONS ON PRODUCT CARDS */
+.card-wrapper .quick-add,
+.card-wrapper .quick-add__submit,
+.product-grid .quick-add,
+.product-grid .quick-add__submit {
+  display: none !important;
+}
+
+
+
+
+/* COMPLETE BORDER REMOVAL FOR ALL PRODUCT CARDS */
+.card,
+.card--card,
+.card--standard,
+.card-wrapper,
+.card__inner,
+.card__media,
+.card__content,
+.card-information,
+.card:after,
+.card:before,
+.card--card:after,
+.card--card:before,
+.card__inner:after,
+.card__inner:before,
+.product-card-wrapper,
+.product-grid .card,
+.product-grid .card__inner {
+  border: none !important;
+  border-width: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* TOTAL REMOVAL OF CARD, IMAGE, MEDIA BORDERS & SHADOWS */
+.card,
+.card--card,
+.card--standard,
+.card-wrapper,
+.card__inner,
+.card__media,
+.card__content,
+.card-information,
+.media,
+.media--transparent,
+.media > img,
+.media--hover-effect > img,
+.card:after,
+.card:before,
+.card--card:after,
+.card--card:before,
+.card__inner:after,
+.card__inner:before,
+.media:after,
+.media:before,
+.product-card-wrapper,
+.product-grid .card,
+.product-grid .card__inner,
+.product-grid .media,
+.product-grid img {
+  border: none !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Fix native select dropdown contrast on Windows & translated browsers */
+select,
+select option,
+.facet-filters__sort,
+.facet-filters__sort option,
+.select__select,
+.select__select option {
+  color-scheme: dark !important;
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+/* Force 2-column layout on all mobile product grids */
+@media screen and (max-width: 749px) {
+  #product-grid,
+  ul.product-grid,
+  .product-grid,
+  .grid--2-col-tablet-down {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 12px !important;
+    row-gap: 16px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  #product-grid > .grid__item,
+  ul.product-grid > .grid__item,
+  .product-grid > .grid__item,
+  .grid--2-col-tablet-down > .grid__item {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: unset !important;
+  }
+}
+
