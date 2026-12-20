@@ -3894,11 +3894,15 @@ details-disclosure > details {
   color: #e6007e !important;
 }
 
-/* Ersa Nails Price ($22.99 USD $44.99 USD) */
-.price,
-.price .price-item {
-  color: #ffffff !important;
-  font-size: 13.5px !important;
+/* Product Card Price (Crisp Dark Text on Light Card Background) */
+.card .price,
+.card .price .price-item,
+.card__content .price,
+.card__content .price .price-item,
+.product-grid .price,
+.product-grid .price .price-item {
+  color: #121212 !important;
+  font-size: 14px !important;
   font-weight: 500 !important;
   letter-spacing: 0.2px !important;
   text-align: center !important;
@@ -3909,10 +3913,14 @@ details-disclosure > details {
   margin: 0 !important;
 }
 
-.price .price__regular,
-.price .price__sale {
-  color: #ffffff !important;
-  font-size: 13.5px !important;
+.card .price .price__regular,
+.card .price .price__sale,
+.card__content .price .price__regular,
+.card__content .price .price__sale,
+.product-grid .price .price__regular,
+.product-grid .price .price__sale {
+  color: #121212 !important;
+  font-size: 14px !important;
   font-weight: 500 !important;
   letter-spacing: 0.2px !important;
   text-align: center !important;
@@ -3932,21 +3940,41 @@ details-disclosure > details {
   display: flex !important;
 }
 
-.price .price-item--regular {
-  color: #ffffff !important;
-  font-weight: 500 !important;
+.card .price .price-item--regular,
+.card .price .price__sale .price-item--last,
+.card__content .price .price-item--regular,
+.card__content .price .price__sale .price-item--last,
+.product-grid .price .price-item--regular,
+.product-grid .price .price__sale .price-item--last {
+  color: #121212 !important;
+  font-weight: 600 !important;
 }
 
-.price .price__sale .price-item--last {
-  color: #ffffff !important;
-  font-weight: 500 !important;
-}
-
-.price s.price-item--regular,
-.price .price__sale .price-item--regular {
-  color: rgba(255, 255, 255, 0.45) !important;
+.card .price s.price-item--regular,
+.card .price .price__sale .price-item--regular,
+.card__content .price s.price-item--regular,
+.card__content .price .price__sale .price-item--regular,
+.product-grid .price s.price-item--regular,
+.product-grid .price .price__sale .price-item--regular {
+  color: #888888 !important;
   font-size: 13px !important;
   font-weight: 400 !important;
+  text-decoration: line-through !important;
+}
+
+/* Product Detail Page Price (White Text on Dark Background) */
+.product__info-container .price,
+.product__info-container .price .price-item,
+.product__info-container .price .price__regular,
+.product__info-container .price .price__sale,
+.product__info-container .price .price-item--regular,
+.product__info-container .price .price__sale .price-item--last {
+  color: #ffffff !important;
+}
+
+.product__info-container .price s.price-item--regular,
+.product__info-container .price .price__sale .price-item--regular {
+  color: rgba(255, 255, 255, 0.55) !important;
   text-decoration: line-through !important;
 }
 

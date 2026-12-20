@@ -36,6 +36,104 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .featured-collection-grid-{{ section.id }} {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+  .featured-collection-grid-{{ section.id }} > li,
+  .featured-collection-grid-{{ section.id }} .grid__item {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    list-style: none !important;
+  }
+
+  @media screen and (min-width: 990px) {
+    .featured-collection-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr)) !important;
+      gap: 20px !important;
+    }
+  }
+
+  .featured-collection-grid-{{ section.id }} .card-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .featured-collection-grid-{{ section.id }} .card {
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .featured-collection-grid-{{ section.id }} .card__inner {
+    border-radius: 8px 8px 0 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  .featured-collection-grid-{{ section.id }} .card__media,
+  .featured-collection-grid-{{ section.id }} .media,
+  .featured-collection-grid-{{ section.id }} .media img {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .featured-collection-grid-{{ section.id }} .card > .card__content,
+  .featured-collection-grid-{{ section.id }} .card__content:not(.card__inner .card__content) {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border-radius: 0 0 8px 8px !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding: 14px 12px 14px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+  .featured-collection-grid-{{ section.id }} .card__heading,
+  .featured-collection-grid-{{ section.id }} .card__heading a {
+    color: #121212 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 4px !important;
+    text-align: left !important;
+    text-decoration: none !important;
+  }
+  .featured-collection-grid-{{ section.id }} .price,
+  .featured-collection-grid-{{ section.id }} .price .price-item--last,
+  .featured-collection-grid-{{ section.id }} .price .price__regular .price-item {
+    color: #121212 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+  .featured-collection-grid-{{ section.id }} .price s,
+  .featured-collection-grid-{{ section.id }} .price s * {
+    color: #888888 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    text-decoration: line-through !important;
+  }
+  .featured-collection-grid-{{ section.id }} .quick-add,
+  .featured-collection-grid-{{ section.id }} .quick-add__submit {
+    display: none !important;
+  }
 {%- endstyle -%}
 
 {%- liquid
@@ -92,11 +190,11 @@
       {%- endif -%}
     </div>
 
-    <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}{% if show_mobile_slider == false %} page-width{% endif %}{% if show_desktop_slider == false and section.settings.full_width == false %} page-width-desktop{% endif %}{% if show_desktop_slider %} slider-component-desktop{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}{% if show_mobile_slider == false %} page-width{% endif %}{% if show_desktop_slider == false and section.settings.full_width == false %} page-width-desktop{% endif %}{% if show_desktop_slider %} slider-component-desktop{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       <ul
         id="Slider-{{ section.id }}"
         data-id="{{ section.id }}"
-        class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ section.settings.columns_desktop }}-col-desktop{% if section.settings.collection == blank %} grid--2-col-tablet-down{% else %} grid--{{ section.settings.columns_mobile }}-col-tablet-down{% endif %}{% if show_mobile_slider or show_desktop_slider %} slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} slider--tablet grid--peek{% endif %}{% endif %}"
+        class="featured-collection-grid-{{ section.id }} grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ section.settings.columns_desktop }}-col-desktop grid--2-col-tablet-down"
         role="list"
         aria-label="{{ 'general.slider.name' | t }}"
       >
@@ -111,7 +209,7 @@
               {% endif %}
               <li
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
-                class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
                   style="--animation-order: {{ forloop.index }};"
@@ -196,7 +294,7 @@
           </button>
         </div>
       {%- endif -%}
-    </slider-component>
+    </div>
 
     {%- if section.settings.show_view_all and more_in_collection -%}
       <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">

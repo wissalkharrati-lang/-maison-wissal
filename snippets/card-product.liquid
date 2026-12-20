@@ -125,22 +125,7 @@
             {%- endif -%}
           </div>
 
-          <button
-            type="button"
-            class="card__wishlist swym-button swym-add-to-wishlist-view-product product_{{ card_product.id }}"
-            data-swaction="addToWishlist"
-            data-product-id="{{ card_product.id | json }}"
-            data-product-url="{{ card_product.url | json }}"
-            data-product-title="{{ card_product.title | escape | json }}"
-            data-product-img="{{ card_product.featured_media | image_url: width: 533 | json }}"
-            aria-label="Add to wishlist"
-          >
-            <span class="card__wishlist-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </span>
-          </button>
+          {% comment %} Wishlist button rendered dynamically by Wishlist app {% endcomment %}
 
           {%- comment -%} Ersa Nails Floating Bottom-Right Quick Cart Button {%- endcomment -%}
           <a
