@@ -104,6 +104,18 @@
     flex-direction: column !important;
     justify-content: flex-start !important;
   }
+  .featured-collection-grid-{{ section.id }} .card__inner .card__content,
+  .featured-collection-grid-{{ section.id }} .card__inner .card__information,
+  .featured-collection-grid-{{ section.id }} .card__inner .card__heading,
+  .featured-collection-grid-{{ section.id }} .card__inner [id*="StandardCardNoMediaLink"],
+  .featured-collection-grid-{{ section.id }} [class*="wishlist"] [class*="text"],
+  .featured-collection-grid-{{ section.id }} [class*="wishlist"] [class*="title"],
+  .featured-collection-grid-{{ section.id }} [class*="wishlist"] [class*="tooltip"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
   .featured-collection-grid-{{ section.id }} .card__heading,
   .featured-collection-grid-{{ section.id }} .card__heading a {
     color: #121212 !important;
