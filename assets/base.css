@@ -3743,16 +3743,24 @@ details-disclosure > details {
 .card-wrapper [class*="wishlist-btn"],
 .card-wrapper [class*="square-wishlist"],
 .card-wrapper [class*="wishlist-icon"],
-.card-wrapper button[class*="wishlist"] {
+.card-wrapper [class*="wishlist-button"],
+.card-wrapper button[class*="wishlist"],
+.card-wrapper div[class*="wishlist"],
+.card-wrapper a[class*="wishlist"] {
   position: absolute !important;
-  top: 10px !important;
-  right: 10px !important;
-  z-index: 10 !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 32px !important;
-  height: 32px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -3760,9 +3768,30 @@ details-disclosure > details {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   padding: 0 !important;
-  cursor: pointer !important;
+  margin: 0 !important;
+  overflow: hidden !important;
   color: #ff4d88 !important;
   transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+/* Hide any injected product name, text label, or tooltip inside wishlist container */
+.card-wrapper [class*="wishlist"] span:not(:has(svg)),
+.card-wrapper [class*="wishlist"] .sq-wishlist-text,
+.card-wrapper [class*="wishlist"] .wishlist-text,
+.card-wrapper [class*="wishlist"] [class*="text"],
+.card-wrapper [class*="wishlist"] [class*="title"],
+.card-wrapper [class*="wishlist"] [class*="tooltip"],
+.card-wrapper [class*="square"] span:not(:has(svg)),
+.card-wrapper [class*="square"] [class*="text"],
+.card-wrapper [class*="square"] [class*="tooltip"] {
+  display: none !important;
+  visibility: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -9999px !important;
 }
 
 .card__wishlist:hover,
@@ -3776,12 +3805,16 @@ details-disclosure > details {
 
 .card__wishlist-icon svg,
 .card-wrapper .sq-wishlist-icon svg,
-.card-wrapper [class*="wishlist"] svg {
+.card-wrapper [class*="wishlist"] svg,
+.card-wrapper [class*="square"] svg {
   display: block !important;
-  width: 20px !important;
-  height: 20px !important;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
   fill: none !important;
   stroke: #ff4d88 !important;
+  pointer-events: none !important;
 }
 
 /* Ersa Nails Floating Bottom-Right Quick Cart Button */
