@@ -3896,9 +3896,7 @@ details-disclosure > details {
 
 /* Ersa Nails Price ($22.99 USD $44.99 USD) */
 .price,
-.price .price-item,
-.price .price__regular,
-.price .price__sale {
+.price .price-item {
   color: #ffffff !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
@@ -3909,6 +3907,29 @@ details-disclosure > details {
   align-items: center !important;
   gap: 6px !important;
   margin: 0 !important;
+}
+
+.price .price__regular,
+.price .price__sale {
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2px !important;
+  text-align: center !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+.price:not(.price--on-sale) .price__sale,
+.price.price--on-sale .price__regular {
+  display: none !important;
+}
+
+.price:not(.price--on-sale) .price__regular,
+.price.price--on-sale .price__sale {
+  display: flex !important;
 }
 
 .price .price-item--regular {
