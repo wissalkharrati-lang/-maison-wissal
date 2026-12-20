@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#000000">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
@@ -27,6 +28,8 @@
     {% endif %}
 
     {% render 'meta-tags' %}
+    {% render 'breadcrumb-schema' %}
+    {% render 'faq-schema' %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
@@ -271,6 +274,23 @@
         font-weight: var(--font-body-weight);
       }
 
+      .facet-filters__sort {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-radius: 4px !important;
+        padding: 0.4rem 2.8rem 0.4rem 1rem !important;
+        font-weight: 500 !important;
+      }
+
+      .facet-filters__sort option {
+        color: #000000 !important;
+        background-color: #ffffff !important;
+      }
+
+      .facet-filters__field .select .svg-wrapper {
+        color: #000000 !important;
+      }
+
       @media screen and (min-width: 750px) {
         body {
           font-size: 1.6rem;
@@ -319,6 +339,83 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    <style>
+      @media screen and (max-width: 989px) {
+        .product-grid:not(.grid--1-col-tablet-down),
+        ul.product-grid:not(.grid--1-col-tablet-down),
+        .slider--tablet.grid--peek,
+        .slider--mobile.grid--peek,
+        .grid--2-col-tablet-down,
+        [class*="featured-collection-grid"] {
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          list-style: none !important;
+        }
+
+        .grid--1-col-tablet-down,
+        .product-grid.grid--1-col-tablet-down {
+          display: grid !important;
+          grid-template-columns: 1fr !important;
+          row-gap: 28px !important;
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          list-style: none !important;
+        }
+      }
+
+      .product-grid > .grid__item,
+      ul.product-grid > li,
+      .slider--tablet.grid--peek .grid__item,
+      .slider--mobile.grid--peek .grid__item,
+      .grid--2-col-tablet-down > .grid__item,
+      [class*="featured-collection-grid"] > li,
+      [class*="featured-collection-grid"] .grid__item {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      @media screen and (min-width: 990px) {
+        .product-grid,
+        ul.product-grid,
+        .product-grid:not(.grid--1-col-tablet-down),
+        ul.product-grid:not(.grid--1-col-tablet-down),
+        [class*="featured-collection-grid"] {
+          display: grid !important;
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+          gap: 20px !important;
+        }
+      }
+
+      .multicolumn-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .multicolumn-list__item {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+      }
+
+      @media screen and (min-width: 990px) {
+        .multicolumn-list {
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+          gap: 20px !important;
+        }
+      }
+    </style>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
@@ -401,5 +498,8 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>
