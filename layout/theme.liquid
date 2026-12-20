@@ -492,5 +492,42 @@
 
     <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+    <style id="wissalove-mobile-grid-fix">
+      @media screen and (max-width: 989px) {
+        .product-grid,
+        ul.product-grid,
+        #product-grid,
+        ul#product-grid,
+        .collection .grid,
+        .featured-collection .grid,
+        [class*="featured-collection-grid"] {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          gap: 12px !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          list-style: none !important;
+          width: 100% !important;
+        }
+
+        .product-grid > .grid__item,
+        ul.product-grid > .grid__item,
+        #product-grid > .grid__item,
+        ul#product-grid > .grid__item,
+        .collection .grid > .grid__item,
+        .featured-collection .grid > .grid__item,
+        [class*="featured-collection-grid"] > .grid__item,
+        [class*="featured-collection-grid"] > li {
+          width: calc(50% - 6px) !important;
+          max-width: calc(50% - 6px) !important;
+          min-width: calc(50% - 6px) !important;
+          flex: 0 0 calc(50% - 6px) !important;
+          box-sizing: border-box !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+      }
+    </style>
   </body>
 </html>
