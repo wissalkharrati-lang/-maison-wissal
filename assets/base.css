@@ -3743,24 +3743,16 @@ details-disclosure > details {
 .card-wrapper [class*="wishlist-btn"],
 .card-wrapper [class*="square-wishlist"],
 .card-wrapper [class*="wishlist-icon"],
-.card-wrapper [class*="wishlist-button"],
-.card-wrapper button[class*="wishlist"],
-.card-wrapper div[class*="wishlist"],
-.card-wrapper a[class*="wishlist"] {
+.card-wrapper button[class*="wishlist"] {
   position: absolute !important;
-  top: 8px !important;
-  right: 8px !important;
-  z-index: 100 !important;
-  pointer-events: auto !important;
-  touch-action: manipulation !important;
-  cursor: pointer !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 10 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  min-height: 34px !important;
+  width: 32px !important;
+  height: 32px !important;
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -3768,30 +3760,9 @@ details-disclosure > details {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   padding: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
+  cursor: pointer !important;
   color: #ff4d88 !important;
   transition: transform 0.2s ease, opacity 0.2s ease !important;
-}
-
-/* Hide any injected product name, text label, or tooltip inside wishlist container */
-.card-wrapper [class*="wishlist"] span:not(:has(svg)),
-.card-wrapper [class*="wishlist"] .sq-wishlist-text,
-.card-wrapper [class*="wishlist"] .wishlist-text,
-.card-wrapper [class*="wishlist"] [class*="text"],
-.card-wrapper [class*="wishlist"] [class*="title"],
-.card-wrapper [class*="wishlist"] [class*="tooltip"],
-.card-wrapper [class*="square"] span:not(:has(svg)),
-.card-wrapper [class*="square"] [class*="text"],
-.card-wrapper [class*="square"] [class*="tooltip"] {
-  display: none !important;
-  visibility: hidden !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  position: absolute !important;
-  left: -9999px !important;
 }
 
 .card__wishlist:hover,
@@ -3805,16 +3776,12 @@ details-disclosure > details {
 
 .card__wishlist-icon svg,
 .card-wrapper .sq-wishlist-icon svg,
-.card-wrapper [class*="wishlist"] svg,
-.card-wrapper [class*="square"] svg {
+.card-wrapper [class*="wishlist"] svg {
   display: block !important;
-  width: 22px !important;
-  height: 22px !important;
-  min-width: 22px !important;
-  min-height: 22px !important;
+  width: 20px !important;
+  height: 20px !important;
   fill: none !important;
   stroke: #ff4d88 !important;
-  pointer-events: none !important;
 }
 
 /* Ersa Nails Floating Bottom-Right Quick Cart Button */
@@ -3870,12 +3837,6 @@ details-disclosure > details {
   justify-content: center !important;
 }
 
-/* Ensure inner fallback text does not overlap product image */
-.card--media .card__inner .card__content,
-.card--media .card__inner .card__information {
-  display: none !important;
-}
-
 .card-information {
   text-align: center !important;
   width: 100% !important;
@@ -3927,15 +3888,13 @@ details-disclosure > details {
   color: #e6007e !important;
 }
 
-/* Product Card Price (Crisp Dark Text on Light Card Background) */
-.card .price,
-.card .price .price-item,
-.card__content .price,
-.card__content .price .price-item,
-.product-grid .price,
-.product-grid .price .price-item {
-  color: #121212 !important;
-  font-size: 14px !important;
+/* Ersa Nails Price ($22.99 USD $44.99 USD) */
+.price,
+.price .price-item,
+.price .price__regular,
+.price .price__sale {
+  color: #ffffff !important;
+  font-size: 13.5px !important;
   font-weight: 500 !important;
   letter-spacing: 0.2px !important;
   text-align: center !important;
@@ -3946,68 +3905,21 @@ details-disclosure > details {
   margin: 0 !important;
 }
 
-.card .price .price__regular,
-.card .price .price__sale,
-.card__content .price .price__regular,
-.card__content .price .price__sale,
-.product-grid .price .price__regular,
-.product-grid .price .price__sale {
-  color: #121212 !important;
-  font-size: 14px !important;
+.price .price-item--regular {
+  color: #ffffff !important;
   font-weight: 500 !important;
-  letter-spacing: 0.2px !important;
-  text-align: center !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 6px !important;
-  margin: 0 !important;
 }
 
-.price:not(.price--on-sale) .price__sale,
-.price.price--on-sale .price__regular {
-  display: none !important;
+.price .price__sale .price-item--last {
+  color: #ffffff !important;
+  font-weight: 500 !important;
 }
 
-.price:not(.price--on-sale) .price__regular,
-.price.price--on-sale .price__sale {
-  display: flex !important;
-}
-
-.card .price .price-item--regular,
-.card .price .price__sale .price-item--last,
-.card__content .price .price-item--regular,
-.card__content .price .price__sale .price-item--last,
-.product-grid .price .price-item--regular,
-.product-grid .price .price__sale .price-item--last {
-  color: #121212 !important;
-  font-weight: 600 !important;
-}
-
-.card .price s.price-item--regular,
-.card .price .price__sale .price-item--regular,
-.card__content .price s.price-item--regular,
-.card__content .price .price__sale .price-item--regular,
-.product-grid .price s.price-item--regular,
-.product-grid .price .price__sale .price-item--regular {
-  color: #888888 !important;
+.price s.price-item--regular,
+.price .price__sale .price-item--regular {
+  color: rgba(255, 255, 255, 0.45) !important;
   font-size: 13px !important;
   font-weight: 400 !important;
-  text-decoration: line-through !important;
-}
-
-/* Product Detail Page Price (White Text on Dark Background) */
-.product__info-container .price,
-.product__info-container .price .price-item,
-.product__info-container .price .price__regular,
-.product__info-container .price .price__sale,
-.product__info-container .price .price-item--regular,
-.product__info-container .price .price__sale .price-item--last {
-  color: #ffffff !important;
-}
-
-.product__info-container .price s.price-item--regular,
-.product__info-container .price .price__sale .price-item--regular {
-  color: rgba(255, 255, 255, 0.55) !important;
   text-decoration: line-through !important;
 }
 
@@ -4018,11 +3930,21 @@ details-disclosure > details {
 }
 
 /* Responsive Product Grid */
-.product-grid {
+.product-grid:not(.grid--1-col-tablet-down) {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  column-gap: 12px !important;
+  column-gap: 10px !important;
   row-gap: 20px !important;
+  width: 100% !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.product-grid.grid--1-col-tablet-down {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  row-gap: 28px !important;
   width: 100% !important;
   list-style: none !important;
   padding: 0 !important;
@@ -4039,17 +3961,8 @@ details-disclosure > details {
   box-sizing: border-box !important;
 }
 
-@media screen and (min-width: 750px) {
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    column-gap: 16px !important;
-    row-gap: 24px !important;
-  }
-}
-
 @media screen and (min-width: 990px) {
-  .product-grid,
-  .product-grid.grid--4-col-desktop {
+  .product-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     column-gap: 20px !important;
     row-gap: 36px !important;
@@ -4323,23 +4236,5 @@ select option,
     padding: 0 !important;
     flex: unset !important;
   }
-}
-
-/* Hide app-injected wishlist icon from top header bar */
-.header [class*="wishlist"],
-.header [class*="square"],
-.header [class*="sq-"],
-.header [id*="wishlist"],
-.header a[href*="wishlist"],
-.header__icons [class*="wishlist"],
-.header__icons [class*="square"],
-.header__icons [class*="sq-"],
-.header__icons [id*="wishlist"],
-.header__icons a[href*="wishlist"],
-.header__icons > *:not(.desktop-localization-wrapper):not(.header__search):not(details-modal):not(header-search):not(.header__icon--account):not(shopify-account):not(.header__icon--cart):not(#cart-icon-bubble) {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
 }
 

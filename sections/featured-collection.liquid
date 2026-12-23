@@ -104,18 +104,6 @@
     flex-direction: column !important;
     justify-content: flex-start !important;
   }
-  .featured-collection-grid-{{ section.id }} .card__inner .card__content,
-  .featured-collection-grid-{{ section.id }} .card__inner .card__information,
-  .featured-collection-grid-{{ section.id }} .card__inner .card__heading,
-  .featured-collection-grid-{{ section.id }} .card__inner [id*="StandardCardNoMediaLink"],
-  .featured-collection-grid-{{ section.id }} [class*="wishlist"] [class*="text"],
-  .featured-collection-grid-{{ section.id }} [class*="wishlist"] [class*="title"],
-  .featured-collection-grid-{{ section.id }} [class*="wishlist"] [class*="tooltip"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
   .featured-collection-grid-{{ section.id }} .card__heading,
   .featured-collection-grid-{{ section.id }} .card__heading a {
     color: #121212 !important;
@@ -127,20 +115,12 @@
     text-decoration: none !important;
   }
   .featured-collection-grid-{{ section.id }} .price,
-  .featured-collection-grid-{{ section.id }} .price .price-item--last,
-  .featured-collection-grid-{{ section.id }} .price .price__regular .price-item {
+  .featured-collection-grid-{{ section.id }} .price * {
     color: #121212 !important;
     font-size: 14px !important;
     font-weight: 600 !important;
     text-align: left !important;
     justify-content: flex-start !important;
-  }
-  .featured-collection-grid-{{ section.id }} .price s,
-  .featured-collection-grid-{{ section.id }} .price s * {
-    color: #888888 !important;
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    text-decoration: line-through !important;
   }
   .featured-collection-grid-{{ section.id }} .quick-add,
   .featured-collection-grid-{{ section.id }} .quick-add__submit {

@@ -28,6 +28,8 @@
     {% endif %}
 
     {% render 'meta-tags' %}
+    {% render 'breadcrumb-schema' %}
+    {% render 'faq-schema' %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
@@ -338,29 +340,34 @@
       }
     </script>
     <style>
-      @media screen and (max-width: 989px) {
-        .product-grid,
-        ul.product-grid,
-        #product-grid,
-        ul#product-grid,
-        .slider--tablet.grid--peek,
-        .slider--mobile.grid--peek,
-        .grid--2-col-tablet-down,
-        [class*="featured-collection-grid"] {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 12px !important;
-          width: 100% !important;
-          margin: 0 !important;
-          padding: 0 !important;
-          list-style: none !important;
-        }
+      .product-grid:not(.grid--1-col-tablet-down),
+      ul.product-grid:not(.grid--1-col-tablet-down),
+      .slider--tablet.grid--peek,
+      .slider--mobile.grid--peek,
+      .grid--2-col-tablet-down,
+      [class*="featured-collection-grid"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+      }
+
+      .grid--1-col-tablet-down,
+      .product-grid.grid--1-col-tablet-down {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        row-gap: 28px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
       }
 
       .product-grid > .grid__item,
       ul.product-grid > li,
-      #product-grid > .grid__item,
-      ul#product-grid > .grid__item,
       .slider--tablet.grid--peek .grid__item,
       .slider--mobile.grid--peek .grid__item,
       .grid--2-col-tablet-down > .grid__item,
@@ -377,10 +384,7 @@
       @media screen and (min-width: 990px) {
         .product-grid,
         ul.product-grid,
-        .product-grid:not(.grid--1-col-tablet-down),
-        ul.product-grid:not(.grid--1-col-tablet-down),
         [class*="featured-collection-grid"] {
-          display: grid !important;
           grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
           gap: 20px !important;
         }
@@ -492,124 +496,5 @@
 
     <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-
-    <style id="wissalove-mobile-grid-fix">
-      @media screen and (max-width: 989px) {
-        .product-grid,
-        ul.product-grid,
-        #product-grid,
-        ul#product-grid,
-        .collection .grid,
-        .featured-collection .grid,
-        [class*="featured-collection-grid"] {
-          display: flex !important;
-          flex-wrap: wrap !important;
-          gap: 12px !important;
-          margin: 0 !important;
-          padding: 0 !important;
-          list-style: none !important;
-          width: 100% !important;
-        }
-
-        .product-grid > .grid__item,
-        ul.product-grid > .grid__item,
-        #product-grid > .grid__item,
-        ul#product-grid > .grid__item,
-        .collection .grid > .grid__item,
-        .featured-collection .grid > .grid__item,
-        [class*="featured-collection-grid"] > .grid__item,
-        [class*="featured-collection-grid"] > li {
-          width: calc(50% - 6px) !important;
-          max-width: calc(50% - 6px) !important;
-          min-width: calc(50% - 6px) !important;
-          flex: 0 0 calc(50% - 6px) !important;
-          box-sizing: border-box !important;
-          margin: 0 !important;
-          padding: 0 !important;
-        }
-      }
-
-      /* Wishlist heart touch fix & text removal */
-      .header [class*="wishlist"],
-      .header [class*="square"],
-      .header [class*="sq-"],
-      .header [id*="wishlist"],
-      .header a[href*="wishlist"],
-      .header__icons [class*="wishlist"],
-      .header__icons [class*="square"],
-      .header__icons [class*="sq-"],
-      .header__icons [id*="wishlist"],
-      .header__icons a[href*="wishlist"],
-      .header__icons > *:not(.desktop-localization-wrapper):not(.header__search):not(details-modal):not(header-search):not(.header__icon--account):not(shopify-account):not(.header__icon--cart):not(#cart-icon-bubble) {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-      }
-
-      .card__inner .card__content,
-      .card__inner .card__information,
-      .card__inner .card__heading,
-      .card__inner [id*="StandardCardNoMediaLink"],
-      .card-wrapper [class*="wishlist"] span:not(:has(svg)),
-      .card-wrapper [class*="wishlist"] .sq-wishlist-text,
-      .card-wrapper [class*="wishlist"] .wishlist-text,
-      .card-wrapper [class*="wishlist"] [class*="text"],
-      .card-wrapper [class*="wishlist"] [class*="title"],
-      .card-wrapper [class*="wishlist"] [class*="tooltip"],
-      .card-wrapper [class*="square"] span:not(:has(svg)),
-      .card-wrapper [class*="square"] [class*="text"],
-      .card-wrapper [class*="square"] [class*="tooltip"] {
-        display: none !important;
-        visibility: hidden !important;
-        font-size: 0 !important;
-        line-height: 0 !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-        position: absolute !important;
-        left: -9999px !important;
-      }
-
-      .card__wishlist,
-      .card-wrapper .sq-wishlist-icon,
-      .card-wrapper [class*="wishlist-btn"],
-      .card-wrapper [class*="square-wishlist"],
-      .card-wrapper [class*="wishlist-icon"],
-      .card-wrapper [class*="wishlist-button"],
-      .card-wrapper button[class*="wishlist"],
-      .card-wrapper div[class*="wishlist"],
-      .card-wrapper a[class*="wishlist"] {
-        position: absolute !important;
-        top: 8px !important;
-        right: 8px !important;
-        z-index: 100 !important;
-        pointer-events: auto !important;
-        touch-action: manipulation !important;
-        cursor: pointer !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: 34px !important;
-        height: 34px !important;
-        min-width: 34px !important;
-        min-height: 34px !important;
-        background: transparent !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        overflow: hidden !important;
-      }
-
-      .card__wishlist svg,
-      .card-wrapper [class*="wishlist"] svg,
-      .card-wrapper [class*="square"] svg {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px !important;
-        min-height: 22px !important;
-        pointer-events: none !important;
-        display: block !important;
-      }
-    </style>
   </body>
 </html>

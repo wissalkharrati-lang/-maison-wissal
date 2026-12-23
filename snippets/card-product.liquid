@@ -125,7 +125,22 @@
             {%- endif -%}
           </div>
 
-          {% comment %} Wishlist button rendered dynamically by Wishlist app {% endcomment %}
+          <button
+            type="button"
+            class="card__wishlist swym-button swym-add-to-wishlist-view-product product_{{ card_product.id }}"
+            data-swaction="addToWishlist"
+            data-product-id="{{ card_product.id | json }}"
+            data-product-url="{{ card_product.url | json }}"
+            data-product-title="{{ card_product.title | escape | json }}"
+            data-product-img="{{ card_product.featured_media | image_url: width: 533 | json }}"
+            aria-label="Add to wishlist"
+          >
+            <span class="card__wishlist-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4D88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </span>
+          </button>
 
           {%- comment -%} Ersa Nails Floating Bottom-Right Quick Cart Button {%- endcomment -%}
           <a
@@ -140,6 +155,26 @@
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
             </svg>
           </a>
+
+          <div class="card__content">
+            <div class="card__information">
+              <h3
+                class="card__heading"
+                {% if card_product.featured_media == null and settings.card_style == 'standard' %}
+                  id="title-{{ section_id }}-{{ card_product.id }}"
+                {% endif %}
+              >
+                <a
+                  href="{{ card_product.url }}"
+                  id="StandardCardNoMediaLink-{{ section_id }}-{{ card_product.id }}"
+                  class="full-unstyled-link"
+                  aria-labelledby="StandardCardNoMediaLink-{{ section_id }}-{{ card_product.id }}{% if card_product.available == false or card_product.compare_at_price > card_product.price %} NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}{% endif %}"
+                >
+                  {{ card_product.title | escape }}
+                </a>
+              </h3>
+            </div>
+          </div>
         </div>
         <div class="card__content">
           <div class="card__information">
