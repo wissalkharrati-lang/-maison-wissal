@@ -4325,3 +4325,21 @@ select option,
   }
 }
 
+/* Hide app-injected wishlist icon from top header bar */
+.header [class*="wishlist"],
+.header [class*="square"],
+.header [class*="sq-"],
+.header [id*="wishlist"],
+.header a[href*="wishlist"],
+.header__icons [class*="wishlist"],
+.header__icons [class*="square"],
+.header__icons [class*="sq-"],
+.header__icons [id*="wishlist"],
+.header__icons a[href*="wishlist"],
+.header__icons > *:not(.desktop-localization-wrapper):not(.header__search):not(details-modal):not(header-search):not(.header__icon--account):not(shopify-account):not(.header__icon--cart):not(#cart-icon-bubble) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
